@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KundalikMobile — Professional</title>
+<style>
+  /* BODY & FON */
+  body {
+    margin:0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg,#1A73E8,#003F7D);
+    color:#fff;
+    overflow-x:hidden;
+  }
+  .container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    width:100%;
+  }
+
+  /* LOGIN CARD */
+  .card{
+    width:90%;
+    max-width:400px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    text-align:center;
+    animation: fadeIn 0.7s ease;
+  }
+  @keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .card input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:12px;
+    outline:none;
+    font-size:15px;
+  }
+  .card button{
+    width:100%;
+    padding:14px;
+    margin-top:12px;
+    border:none;
+    border-radius:12px;
+    background:#4a74d0;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:16px;
+    transition:0.3s;
+  }
+  .card button:hover{
+    background:#3c61b8;
+  }
+  .social-login{
+    display:flex;
+    justify-content:space-between;
+    margin-top:10px;
+  }
+  .social-login button{
+    width:48%;
+    background:rgba(255,255,255,0.25);
+    color:#fff;
+  }
+  .ai-banner{
+    margin-top:12px;
+    padding:10px;
+    background:rgba(255,255,255,0.2);
+    border-radius:12px;
+    backdrop-filter:blur(6px);
+  }
+
+  /* DASHBOARD */
+  #dashboard{
+    display:none;
+    padding:20px;
+    animation: fadeIn 0.7s ease;
+  }
+  .dash-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .dash-header h2{margin:0;}
+  .menu-buttons{
+    display:flex;
+    justify-content:space-around;
+    margin-top:20px;
+    flex-wrap:wrap;
+    gap:15px;
+  }
+  .menu-buttons button{
+    flex:1 1 30%;
+    padding:15px;
+    font-size:16px;
+    border-radius:15px;
+    border:none;
+    cursor:pointer;
+    transition:0.3s;
+    background:rgba(255,255,255,0.25);
+  }
+  .menu-buttons button:hover{
+    background:rgba(255,255,255,0.4);
+  }
+
+  /* SUB-PANELS */
+  .sub-panel{
+    display:none;
+    margin-top:20px;
+    text-align:left;
+    background:rgba(255,255,255,0.05);
+    padding:15px;
+    border-radius:12px;
+  }
+  .sub-panel h3{
+    margin-top:0;
+  }
+  .panel-button{
+    padding:10px 12px;
+    margin:5px 0;
+    display:block;
+    width:100%;
+    border-radius:10px;
+    border:none;
+    background:rgba(255,255,255,0.15);
+    color:#fff;
+    cursor:pointer;
+    transition:0.2s;
+  }
+  .panel-button:hover{
+    background:rgba(255,255,255,0.3);
+  }
+
+  /* TIMER & NOTIFICATION */
+  #notifications{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:rgba(0,0,0,0.5);
+    padding:15px;
+    border-radius:12px;
+    display:none;
+    max-width:250px;
+    font-size:14px;
+  }
+
+  /* FOOTER */
+  .footer{
+    text-align:center;
+    margin-top:30px;
+    font-size:12px;
+    opacity:0.7;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- LOGIN -->
+  <div class="card" id="loginCard">
+    <h2>KundalikMobile</h2>
+    <input type="text" placeholder="Login" id="loginInput">
+    <input type="password" placeholder="Parol" id="passInput">
+    <button onclick="login()">Kirish</button>
+    <div class="social-login">
+      <button>Google</button>
+      <button>Apple</button>
+    </div>
+    <div class="ai-banner">
+      🤖 AI avtologin yoqilgan
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard">
+    <div class="dash-header">
+      <h2>Dashboard</h2>
+      <button onclick="logout()">Chiqish</button>
+    </div>
+
+    <div class="menu-buttons">
+      <button onclick="showPanel('teacher')">O‘qituvchi</button>
+      <button onclick="showPanel('student')">O‘quvchi</button>
+      <button onclick="showPanel('parent')">Ota-ona</button>
+    </div>
+
+    <!-- TEACHER PANEL -->
+    <div class="sub-panel" id="teacher">
+      <h3>O‘qituvchi Bo‘limi</h3>
+      <button class="panel-button">Sinflar: 1A…11D</button>
+      <button class="panel-button">Fanlar</button>
+      <button class="panel-button">Dars jadvali</button>
+      <button class="panel-button">Baholar qo‘yish</button>
+      <button class="panel-button">Uy vazifalari</button>
+      <button class="panel-button">Davomat</button>
+      <button class="panel-button">AI yordamchi</button>
+      <button class="panel-button">Bildirishnomalar</button>
+    </div>
+
+    <!-- STUDENT PANEL -->
+    <div class="sub-panel" id="student">
+      <h3>O‘quvchi Bo‘limi</h3>
+      <button class="panel-button">Shaxsiy baholar</button>
+      <button class="panel-button">Dars jadvali</button>
+      <button class="panel-button">Uy vazifalari</button>
+      <button class="panel-button">Davomat</button>
+      <button class="panel-button">Xabarlar</button>
+      <button class="panel-button">AI mashqlar</button>
+    </div>
+
+    <!-- PARENT PANEL -->
+    <div class="sub-panel" id="parent">
+      <h3>Ota-ona Bo‘limi</h3>
+      <button class="panel-button">Farzand baholari</button>
+      <button class="panel-button">Davomat</button>
+      <button class="panel-button">Xabarlar</button>
+      <button class="panel-button">Progress AI</button>
+    </div>
+
+  </div>
+</div>
+
+<div id="notifications">Yangi bildirishnoma!</div>
+<div class="footer">Powered by SmartSchool AI System</div>
+
+<script>
+  function login(){
+    let login = document.getElementById("loginInput").value.trim();
+    let pass = document.getElementById("passInput").value.trim();
+    if(login==="" || pass===""){
+      alert("Login va parolni kiriting!");
+      return;
+    }
+    document.getElementById("loginCard").style.display="none";
+    document.getElementById("dashboard").style.display="block";
+    showNotification("Xush kelibsiz, "+login+"!");
+  }
+
+  function logout(){
+    document.getElementById("dashboard").style.display="none";
+    document.getElementById("loginCard").style.display="block";
+  }
+
+  function showPanel(panel){
+    // hamma panelni yopish
+    let panels = document.querySelectorAll(".sub-panel");
+    panels.forEach(p=>p.style.display="none");
+    // tanlangan panelni ochish
+    document.getElementById(panel).style.display="block";
+  }
+
+  // Bildirishnoma
+  function showNotification(msg){
+    let notif = document.getElementById("notifications");
+    notif.innerText = msg;
+    notif.style.display="block";
+    setTimeout(()=>{notif.style.display="none";},4000);
+  }
+
+  // Timer misoli (avto-baho yoki bildirishnoma)
+  setInterval(()=>{
+    showNotification("Avtomatik tizim ishlayapti...");
+  },60000); // har 1 daqiqada
+</script>
+
+</body>
+</html>
